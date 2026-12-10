@@ -1,0 +1,47 @@
+{
+  "name": "mamba-partner-member-directory-extractor",
+  "displayName": "Partner and Member Directory Extractor",
+  "version": "1.0.2",
+  "description": "MCP server for Partner and Member Directory Extractor. Turn a vendor partner directory (PartnerPage, Shopify Partner Directory) or a trade body member list into one company row per listing with website, domain, tier, tags, and location. Runs on Apify. Clay-ready output.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/partner-member-directory-extractor",
+  "repository": "https://github.com/mambalabsdev/mcp-partner-member-directory-extractor",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "partner-directory",
+    "member-directory",
+    "lead-generation",
+    "list-building",
+    "b2b"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/partner-member-directory-extractor",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-partner-member-directory-extractor/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-partner-member-directory-extractor": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-partner-member-directory-extractor@1.0.2"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
