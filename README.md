@@ -6,6 +6,8 @@
 
 An MCP server for the Mamba Labs Partner and Member Directory Extractor actor on Apify. Give it a partner directory or a member list URL. Each listed company comes back as one row with its website, domain, tier, tags, and location.
 
+![Partner and Member Directory Extractor output sample](docs/screenshots/partner-member-directory-extractor.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
