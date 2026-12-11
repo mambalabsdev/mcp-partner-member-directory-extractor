@@ -21,7 +21,7 @@ An MCP server for the Mamba Labs Partner and Member Directory Extractor actor on
 
 ## What it does
 
-The actor reads three directory families: directories built on PartnerPage (Clay's Solutions Partner Directory and the Zapier partner directory among them), read through PartnerPage's public listing API; the Shopify Partner Directory; and member lists that link to one profile page per member, such as a trade association directory. Each row carries `listing_name`, `company_domain`, `website`, `listing_url`, `tier`, `tags`, `location`, `rating`, `review_count`, `partner_since`, and the `listed_email` and `listed_phone` the directory publishes. robots.txt is checked before every request. A directory that builds its list in the browser returns one free row with `row_status` `unsupported`.
+The actor reads three directory families: directories built on PartnerPage (Clay's Solutions Partner Directory and the Zapier partner directory among them), read through PartnerPage's public listing API; the Shopify Partner Directory; and member lists that link to one profile page per member, such as a trade association directory. Each row carries `listing_name`, `company_domain`, `website`, `listing_url`, `tier`, `tags`, `location`, `rating`, `review_count`, `partner_since`, the `listed_email` and `listed_phone` the directory publishes, and, with `track_new_listings` on, `is_new_listing` and `first_seen_at`. robots.txt is checked before every request. A directory that builds its list in the browser returns one free row with `row_status` `unsupported`.
 
 All of the work runs on Apify. This package is a thin client that starts the actor run, waits for it, and hands back the dataset rows.
 
@@ -84,6 +84,7 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 | `max_pages` | string | Shopify and member lists: listing pages to read. Default 10 |
 | `include_details` | string | PartnerPage: tags, location, and email. Default true |
 | `dedupe_domains` | string | Return a repeated company once. Default true |
+| `track_new_listings` | string | For scheduled runs: adds `is_new_listing` and `first_seen_at` against earlier tracked runs of the same directory. Default false |
 | `max_charge_usd` | string | Optional cost cap for the run |
 
 ## Pricing

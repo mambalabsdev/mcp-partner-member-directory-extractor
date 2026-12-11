@@ -219,6 +219,7 @@ server.registerTool(
       max_pages: z.string().optional().describe("Shopify and member list directories: listing pages to read, 1 to 100. Default 10."),
       include_details: bool().describe("PartnerPage directories: true adds tags, location, and the listed email with one more request per listing. Default true."),
       dedupe_domains: bool().describe("Return a company listed more than once only once; skipped repeats are free. Default true."),
+      track_new_listings: bool().describe("For scheduled runs: each listing row gets is_new_listing and first_seen_at against earlier tracked runs of the same directory URL. The first tracked run marks every listing new. Default false."),
       max_charge_usd: z.string().optional().describe("Optional. The run stops before any row that would take its charges over this amount."),
     },
   },
