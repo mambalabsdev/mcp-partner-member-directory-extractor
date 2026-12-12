@@ -1,6 +1,6 @@
 {
   "name": "mcp-partner-member-directory-extractor",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "MCP server for Partner and Member Directory Extractor. Turn a vendor partner directory (PartnerPage, Shopify Partner Directory) or a trade body member list into one company row per listing with website, domain, tier, tags, and location. Runs on Apify. Cla",
   "mcpServers": {
     "mcp-partner-member-directory-extractor": {
